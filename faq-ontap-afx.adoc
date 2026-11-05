@@ -63,7 +63,7 @@ AFX 儲存系統於 2025 年 10 月在NetApp Insight大會上發布。AFX 支援
 .如果我想將AFF或FAS系統（運行統一ONTAP個性）與 AFX 系統一起用於SnapMirror或FlexCache，我需要哪個ONTAP版本？
 AFX 的SnapMirror版本規則與 Unified ONTAP相同。這意味著要從 Unified ONTAP複製，來源系統必須在支援的版本範圍內。若要從 AFX 複製，Unified ONTAP系統必須是ONTAP 9.16.1 或更高版本（支援進階容量平衡功能的最早版本）。對於FlexCache，來源系統和目標系統適用相同的規則，如 https://www.netapp.com/pdf.html?item=/media/7336-tr4743.pdf["TR-4743"^]。
 
-對FlexGroup磁碟區的支援存在一些差異。  AFX 上的FlexGroup磁碟區不能成為使用寫回模式的FlexCache磁碟區的原始磁碟區。
+對於 FlexGroup Volume 的支援存在一些差異。AFX 上的 FlexGroup Volume 不能作為使用回寫模式之 FlexCache Volume 的來源 Volume。
 
 .我可以對 AFX 叢集進行 ONTAPI（ZAPI）API 呼叫嗎？
 不可以。 AFX 僅支援ONTAP REST API。任何使用 ZAPI 的自動化程式碼都需要轉換為 REST API 才能與 AFX 一起使用。

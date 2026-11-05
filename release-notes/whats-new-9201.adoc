@@ -1,0 +1,340 @@
+---
+sidebar: sidebar 
+permalink: release-notes/whats-new-9201.html 
+keywords: 'afx, release notes, what"s new, 9.20.1' 
+summary: 了解 ONTAP 9.20.1 中包含的、可與您的 AFX 儲存系統一起使用的新功能。 
+---
+= AFX 儲存系統的 ONTAP 9.20.1 新功能
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ../media/
+
+
+[role="lead"]
+了解 ONTAP 9.20.1 中包含的、可與您的 AFX 儲存系統一起使用的新功能。
+
+
+NOTE: ONTAP 9.20.1 為 AFX 提供了多項新功能。其中一些是 AFX 特有的，而許多其他功能則源自共享的產品庫。除了查看下文所述的 AFX 功能外，您還應該參考 https://docs.netapp.com/us-en/ontap/release-notes/whats-new-9201.html["ONTAP 9.20.1 的新增功能"^]。
+
+
+
+[[data-protection]]
+== 資料保護
+
+[cols="30%,70%"]
+|===
+| 更新 | 描述 
+
+
+ a| 
+從非 SnapLock 來源一致性群組複寫至 SnapLock for SnapVault 目的地一致性群組
+ a| 
+您可以從非 SnapLock 來源一致性群組複寫至 SnapLock for SnapVault 目的地一致性群組。SnapLock for SnapVault 可保護複寫的一致性群組免於意外或惡意刪除。
+
+
+
+ a| 
+NAS 的 SnapMirror 作用中同步物件限制
+ a| 
+適用於 NAS 的 SnapMirror 作用中同步將 AFX 平台（4 x 4）支援的 Volume 數量增加至 600。
+
+
+
+ a| 
+了解 SnapMirror 同步災難恢復
+ a| 
+SnapMirror 同步會將 AFX 平台的複寫作業數量增加至 600。
+
+
+
+ a| 
+增強型 SVM 災難恢復
+ a| 
+ONTAP 9.20.1 增強了 SVM 災難恢復，允許使用標準管理員權限的 Volume 修改工作流程，修改 SVM-DR 目的地 Volume 上選定的 Volume 修改屬性，從而減少對技術支援協助流程的需求。該版本還將選擇加入的 SVM-DR 快速重新同步支援擴展至 FlexGroup 成員，幫助承載大型 FlexGroup 的 SVM 在災難恢復演練、重新同步或翻轉重新同步工作流程後，更快地恢復到受保護狀態。
+
+
+
+ a| 
+SnapMirror 雲端原地還原到原始來源 Volume
+ a| 
+SnapMirror 雲端支援 FlexVol Volume 的原地還原作業，讓您能夠直接將雲端快照還原至原始來源 Volume。ONTAP 會選擇最新的通用快照並執行遞增傳輸，進而縮短還原時間。
+
+|===
+
+
+[[nas]]
+== NAS
+
+[cols="30%,70%"]
+|===
+| 更新 | 描述 
+
+
+ a| 
+在 NetApp ONTAP SMB 傳輸協定中實作對 NormaliseNameInfo 的支援，以確保與 Windows 用戶端的相容性和效能
+ a| 
+Windows 用戶端只需單一要求即可擷取規範的檔案和目錄名稱，從而降低檔案開啟延遲，並提高企業桌面、應用程式和檔案伺服器的 SMB 相容性。ONTAP 自動傳回開啟檔案和目錄的規範路徑，無需額外組態即可避免在 Windows 11 24H2 及更新版本的用戶端上進行逐一元件的查閱。
+
+
+
+ a| 
+支援使用 VAAI-NAS 自動 UNMAP 以實現空間回收
+ a| 
+ONTAP 透過適用於 VMware VAAI 的 NetApp NFS 外掛程式支援 NFS 資料儲存的自動空間回收。這有助於在 VMware ESXi 9.0 或更新版本的主機發出 UNMAP 作業時，從精簡配置的 VMDK 區塊範圍中回收空間。
+
+
+
+ a| 
+ONTAP FlexVol 磁碟區的最大目錄大小
+ a| 
+ONTAP 透過支援高達 4GB 的目錄大小，提升了包含多達約 2500 萬個檔案的超大型目錄效能。對於執行在單一目錄中產生極大量檔案的工作負載（例如 AI 訓練）的客戶而言，可獲得避免以往大型目錄所造成效能損失的優點。它還能確保在資料保護容錯移轉後，目錄仍保持完整索引，藉此提高彈性，因此即使 SnapMirror 關係中斷，複寫的複本也能保持良好的效能。此功能適用於 AFX 儲存系統，並可根據需要為每個 Volume 啟用。
+
+
+
+ a| 
+自動 SID 到 UNIX ID 轉換支援
+ a| 
+ONTAP 為 LDAP 連接的 SVM 引入了自動 SID 到 UNIX ID 轉換支援，可根據 Windows SID 產生和反轉 POSIX UID/GID。這消除了在 Active Directory 中手動維護 uidNumber / gidNumber 屬性的需要，從而降低了管理成本，並有助於確保 NFS 和 SMB 之間一致的檔案存取。這項符合業界標準的功能對於正在將大型網路從基於 SSSD 的 NAS 平台移轉並希望保持身分對應一致性的客戶尤其重要。此功能預設為停用，需針對每個 SVM 進行設定。
+
+|===
+
+
+[[networking]]
+== 網路
+
+[cols="30%,70%"]
+|===
+| 更新 | 描述 
+
+
+| link:../administer/additional-ontap-svm.html["將 FPolicy 擴展到 NFS 4.2"]  a| 
+FPolicy 已擴展至 NFS 4.2，將檔案活動監控和原則執行功能引入 ONTAP 支援的最新 NFS 傳輸協定版本。FPolicy 監控 NFSv4.2 檔案存取事件，以支援稽核、法規遵循和網路彈性等用例。進階安全性屬性監控可提供更強大的資料保護和分類功能。標籤式 NFS 支援可針對合規敏感型和機密資料環境，根據安全性標籤的變更做出原則驅動型的回應。使用此功能可加強稽核、法規遵循和勒索軟體保護。
+
+|===
+
+
+[[s3-object-storage]]
+== S3 物件儲存
+
+[cols="30%,70%"]
+|===
+| 更新 | 描述 
+
+
+| link:../administer/additional-ontap-svm.html["S3 物件儲存的 FPolicy"]  a| 
+FPolicy 為 S3 物件工作流程提供安全性監控。這為檔案和物件儲存提供統一的 FPolicy 架構，簡化混合資料環境的安全性操作。FPolicy for S3 物件提供物件生命週期可見度，以監控物件建立、刪除和中繼資料標籤變更，滿足安全性、法規遵循和稽核要求。此功能提供無中斷監控，不會影響效能。
+
+
+
+ a| 
+靈活的 S3 儲存桶規模
+ a| 
+ONTAP 支援為新的 S3 儲存桶設定預設大小。這有助於減少應用程式透過 S3 API 建立儲存桶而未指定容量時的手冊調整大小操作。如果未設定預設大小，則儲存桶建立行為保持不變。
+
+
+
+ a| 
+允許在具有 FlexVol® 來源的 FlexCache® 上使用 ONTAP S3 NAS Bucket
+ a| 
+從 ONTAP 9.20.1 開始，支援以 FlexVol® 作為來源之 FlexCache® Volume 上的 S3 NAS 貯體。支援單一物件 S3 操作（PUT、GET、DELETE、HEAD、LIST）。由於基礎 FlexVol® Volume 不支援精細資料分發，因此不支援多部分上傳。
+
+
+
+ a| 
+支援對具有 FG 來源的 FC Volume 上的 S3 NAS 儲存桶執行 COPY 物件操作
+ a| 
+從 ONTAP 9.20.1 開始，FlexCache Volume 上的 S3 NAS 儲存桶支援使用 S3 CopyObject 和 UploadPartCopy API 進行伺服器端物件複製作業。您可以在同一個 FlexCache NAS 儲存桶內複製物件，或是將物件從由 FlexGroup Volume 支援的 S3 NAS 儲存桶複製到 FlexCache NAS 儲存桶。
+
+
+
+ a| 
+初始 S3 Checksum 支援
+ a| 
+ONTAP S3 支援與 AWS 相容的 CRC-64NVME Checksum，用於 S3 NAS 儲存桶。當 S3 用戶端為支援的上傳和多部分作業提供 Checksum 資訊時，ONTAP 會驗證並儲存 Checksum，並為支援的 GET 和 HEAD 要求傳回 Checksum 資訊。
+
+|===
+
+
+[[san]]
+== SAN
+
+[cols="30%,70%"]
+|===
+| 更新 | 描述 
+
+
+ a| 
+支援將資料從 AFF 或 FAS 系統移轉到 AFX 系統後提升效能
+ a| 
+從 ONTAP 9.20.1 開始，ONTAP 減少了資料從 AFF 或 FAS 系統移轉到 AFX 系統後可能發生的額外讀取延遲和 CPU 使用率。
+
+|===
+
+
+[[security]]
+== 安全
+
+[cols="30%,70%"]
+|===
+| 更新 | 描述 
+
+
+ a| 
+增強對 ARP/AI 快照回應原則的控制
+ a| 
+您可以在 SVM 或 Volume 層級設定 ARP/AI 快照回應原則，以控制 ARP/AI 在偵測到異常活動時是否建立快照。有三種原則可供選擇： `alert-with-proactive-and-periodic-snapshot` （預設，保留現有行為）、 `alert-with-proactive-snapshot` （僅攻擊快照，無定期快照），以及 `alert-only` （僅警示與事件記錄，不建立快照）。升級至 9.20.1 後，預設的定期快照最大數量將從 6 變更為 2，預設保留期間將從 12 小時變更為 7 小時，除非先前已修改過這些節點層級選項。如需詳細資訊，請參閱 https://docs.netapp.com/us-en/ontap/anti-ransomware/modify-snapshot-options-arpai.html["增強對 ARP/AI 快照回應原則的控制"^]。
+
+
+
+ a| 
+資料 SVM 的金鑰管理工作流程改進
+ a| 
+在資料 SVM 上啟用外部金鑰管理程式後， ONTAP 可以自動將該 SVM 的 Volume 加密金鑰從管理範圍的金鑰管理程式移轉到新的資料 SVM 金鑰管理程式。這簡化了向外部金鑰管理的過渡，並省去了標準工作流程中分隔的手冊移轉步驟。
+
+
+
+ a| 
+支援將 IdP、AD 和 LDAP 群組作為 MAV 核准者
+ a| 
+除了個別系統管理員之外，MAV 核准群組還可以包含身分供應商 (IdP)、Active Directory (AD) 和 LDAP (nsswitch) 群組作為核准者。支援的群組類型包括 Entra ID、ADFS、AD 網域群組和 LDAP 群組。在 IdP、AD 或 LDAP 目錄中新增或移除使用者，不需要對 MAV 組態進行任何變更。使用者群組成員資格的變更，會在使用者下次登入重新驗證後生效。您可以使用 security multi-admin-verify registered-operations show 命令，顯示目前叢集上所有受 MAV 保護的可用作業。
+
+
+
+ a| 
+支援 SNMPv3 SHA-512 驗證
+ a| 
+ONTAP 支援對 SNMPv3 使用者進行 SHA-512 驗證。此增強功能可讓您對外部 SNMP 用戶端和交換器監控（包括需要 SHA-512 驗證的交換器）使用更強大的 SNMPv3 驗證。如需詳細資訊，請參閱「在 ONTAP 叢集中設定 SNMPv3 使用者」和「設定 SNMPv3 以進行乙太網路交換器健全狀況監控」。
+
+請參閱 https://docs.netapp.com/us-en/ontap-systems-switches/switch-cshm/config-snmpv3.html["設定 SNMPv3 以監控乙太網路交換器的健全狀況"^]以了解更多資訊。
+
+|===
+
+
+[[storage-efficiency]]
+== 儲存效率
+
+[cols="30%,70%"]
+|===
+| 更新 | 描述 
+
+
+ a| 
+自動重複資料刪除技術排程器（ADS）最佳化
+ a| 
+ONTAP 提升了 ADS（自動重複資料刪除排程器）的效能，允許每個節點有更多並行的重複資料刪除工作階段，以及更智慧、更具針對性的節流，以進一步平衡用戶端 I/O。DP Volume（來自 SnapMirror 傳輸）上的重複資料刪除活動和全域重複資料刪除工作階段，會與一般 Volume 重複資料刪除一起代管，這可減少爭用與中繼資料成長。您可以獲得儲存效率節約的優點，尤其是在混合工作負載下，且無需變更組態。此功能預設為啟用，並適用於 AFX 儲存系統。
+
+|===
+
+
+[[storage-resource-management]]
+== 儲存資源管理
+
+[cols="30%,70%"]
+|===
+| 更新 | 描述 
+
+
+ a| 
+AFX 32 節點企業支援
+ a| 
+您可以部署完整 32 節點規模的 ONTAP AFX 叢集，並享有完整的企業功能支援，其功能與先前僅在較小規模 AFX 部署中提供的功能相符。這使得企業客戶（特別是執行 AI/ML 訓練和資料管道的客戶）能夠建立更大、更密集的儲存設備叢集，而無需犧牲分層、資料保護、快照和彈性等企業資料服務。完整的 NAS 和物件傳輸協定支援（包括 NFS、SMB、S3、FlexGroup 和 FlexCache）以及 HA 和恢復工作流程，均已在此規模下通過驗證，以確保隨著您的 AFX 部署成長，運作依然可靠。
+
+
+
+ a| 
+FabricPool分層
+ a| 
+FabricPool 是 ONTAP 的一項功能，可根據資料的活動，在高效能本機分層與較低成本的遠端雲端或容量分層之間移動資料。FabricPool 已從 ONTAP 9.20.1 開始正式擴充至 AFX 儲存系統，並在 9.19.1 P3 中提供。它能實現更大的資料規模，以支援資料密集型工作負載。儘管 AFX 實作引入了數項架構變更，但 ONTAP 功能的核心特性仍保持不變。
+
+
+
+ a| 
+FSA - 準確的目錄存取時間
+ a| 
+檔案系統分析掃描和 System Manager 檔案系統總管瀏覽會保留目錄存取時間（atime）中繼資料。這有助於維護準確的 atime 值，以用於歸檔、分層、法規遵循和資料生命週期工作流程。
+
+
+
+ a| 
+FlexCache Volume 計量
+ a| 
+FlexCache Volume 計量會報告 FlexCache Volume 與其來源 Volume 之間交換的資料和中繼資料量。現有的 ONTAP REST Volume 統計資料和計量端點已新增兩個新屬性，可提供 FlexCache 到來源以及來源到 FlexCache 資料傳輸的可見度。這些計數器會自動收集，無需任何組態；它們有助於容量規劃、效能分析、網路疑難排解和計費分析。此功能需要 FlexCache 和來源節點上均執行 ONTAP 9.20 或更新版本。如需詳細資訊，請參閱 ONTAP 自動化文件。
+
+
+
+ a| 
+叢集內重新平衡
+ a| 
+ONTAP 引入了兩項全新的平衡放置功能，協助您在工作負載和叢集容量不斷變化的情況下，以最少的管理工作量維持叢集的最佳效能。配置時放置控制可讓客戶在透過 REST API 放置新 Volume 時，指出應優先考量效能或空間需求。空間效能重新平衡（SPR）是一個背景程序，會持續尋找叢集中逐漸形成的效能熱點或彙總空間壓力。根據設定的模式，SPR 會透過 EMS 通知建議進行修正性的 Volume 移動，或使用標準且不中斷營運的 ONTAP Volume 移動作業來自動執行移動。如需詳細資訊，請參閱 ONTAP 自動化文件。
+
+
+
+ a| 
+支援刪除包含物件的 ONTAP S3 儲存桶
+ a| 
+系統管理員可以在使用可設定的保留型恢復期間時，排程刪除包含物件的儲存桶。這樣可以在保留期間到期前恢復儲存桶。此功能可減少過期積壓，並讓高變動工作負載的容量更快可供重複使用。
+
+
+
+ a| 
+支援 S3 NAS 儲存桶的 SVM 移轉
+ a| 
+ONTAP 9.20.1 支援代管 S3 NAS 儲存區於 FlexVol® Volume 上的 SVM 移轉，讓系統管理員無需先移除 S3 NAS 組態即可移轉 SVM。
+
+
+
+ a| 
+計算 FlexGroup Volume 上的可回收空間
+ a| 
+ONTAP 支援在刪除 FlexGroup Volume 上的快照之前計算可回收空間。
+
+
+
+ a| 
+非同步刪除的效能增強
+ a| 
+ONTAP 可提升非同步刪除效能，並加快 NAS/SMB 用戶端的空間回收。詳情請聯絡您的 NetApp 代表。
+
+
+
+ a| 
+自動配置高效能 FlexGroup Volume
+ a| 
+ONTAP 透過儲存設備設定檔簡化了 FlexGroup 配置，讓客戶能夠為其工作負載選擇均衡或高效能的資料容器，進而減少系統管理員手動設定和調整組成 Volume 大小以滿足效能要求的需要。
+
+
+
+ a| 
+搭配 FlexCache 的 NVFAIL 支援
+ a| 
+您可以建立與已啟用 NVFAIL 來源的 FlexCache 關係。您也可以獨立於來源 Volume ，在快取 Volume 上啟用 NVFAIL 。在發生 NVFAIL 的來源或快取 Volume 上， ONTAP 會阻止資料讀取或修改，同時保留已修改快取資料的寫回，並在恢復後恢復正常的 I/O 。
+
+|===
+
+
+[[system-manager]]
+== 系統管理員
+
+[cols="30%,70%"]
+|===
+| 更新 | 描述 
+
+
+ a| 
+支援憑證與使用者密碼到期警示
+ a| 
+System Manager 會在叢集或儲存設備虛擬機器（SVM）憑證到期前 30 天顯示儀表板健全狀況警報，並每天更新剩餘到期天數。
+
+此外，如果與使用者帳戶關聯的角色設定了密碼到期警示，使用者在登入 System Manager 後會立即在頁面頂端收到橫幅警示，此警示會在密碼到期前 14 天開始顯示。每次使用者登入時，警示都會更新，以顯示密碼到期前的剩餘天數。您可以在新增或編輯系統管理員角色時設定到期警示。
+
+
+
+ a| 
+支援額外的 AutoSupport 警報
+ a| 
+System Manager 會顯示新的 AutoSupport 警報，幫助您解決 AutoSupport 組態問題。
+
+|===

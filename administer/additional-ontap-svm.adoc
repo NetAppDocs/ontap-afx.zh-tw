@@ -130,6 +130,10 @@ AFF A1K 系統預設啟用全域重複資料刪除功能，該功能在背景透
 
 FPolicy 是一個檔案存取通知框架，用於監控和管理儲存虛擬機器（SVM）上的檔案存取事件。您可以使用 FPolicy 建立策略，根據您定義的條件，定義要監控的檔案操作，並可選擇封鎖這些操作。FPolicy 通常用於安全審計、合規性和資料治理。了解更多 https://docs.netapp.com/us-en/ontap/nas-audit/two-parts-fpolicy-solution-concept.html["ONTAP FPolicy 解決方案"^]。
 
+深入瞭解 https://docs.netapp.com/us-en/ontap/nas-audit/supported-file-operation-filter-fpolicy-nfsv4-concept.html["ONTAP FPolicy 針對 NFSv4 監控的支援檔案操作與過濾器組合"^]。
+
+深入瞭解 https://docs.netapp.com/us-en/ontap/nas-audit/supported-file-operation-filter-fpolicy-s3-concept.html["FPolicy 可針對 S3 監控的支援檔案操作與過濾器組合"^]。
+
 
 
 [[nfs-over-tls]]

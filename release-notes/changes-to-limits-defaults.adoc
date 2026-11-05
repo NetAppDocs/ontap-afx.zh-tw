@@ -29,6 +29,23 @@ TIP: 您應該查看NetAppHardware Universe和互通性矩陣工具中提供的�
 | 功能 | 限制變更 | 已在版本中變更 
 
 
+| 適用於 NAS 的 SnapMirror active sync  a| 
+適用於 NAS 的 SnapMirror 作用中同步將 AFX 平台（4 x 4）支援的 Volume 數量增加至 600。
+| ONTAP 9.20.1 
+
+
+| SnapMirror 同步  a| 
+SnapMirror 同步將 AFX 平台支援的 Volume 數量從 400 增加至 600。
+| ONTAP 9.20.1 
+
+
+| FlexCache 磁碟區  a| 
+當每個 Volume 使用一個構成要素時，支援的 FlexCache Volume 數量會增加至每個節點 2500 個，以及每個 HA 配對 5000 個。
+
+您可以從來源 Volume 建立的 FlexCache Volume 數量增加至 200，每個來源的回寫快取數量增加至 50。
+| ONTAP 9.20.1 
+
+
 | 每個叢集的節點數  a| 
 您可以將 AFX 叢集擴充到最多 32 個節點。這樣，您可以擴充 AFX 儲存系統，以滿足不斷增長的工作負載和應用程式需求。請注意，32 個節點的支援功能有限；詳情請諮詢您的 NetApp 帳戶經理。
 | ONTAP 9.19.1 

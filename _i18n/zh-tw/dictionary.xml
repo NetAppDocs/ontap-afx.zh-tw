@@ -2348,7 +2348,6 @@
   <block id="5d77241ae2b7d563a9a889195fa97992" category="summary">了解 ONTAP 9.20.1 中包含的、可與您的 AFX 儲存系統一起使用的新功能。</block>
   <block id="cfb4a84db453703235f2d352055e8e96" category="doc">AFX 儲存系統的 ONTAP 9.20.1 新功能</block>
   <block id="a723b6a368d39c8d49c195613b8f0358" category="inline-link">ONTAP 9.20.1 的新增功能</block>
-  <block id="528b908fb06e37839863d0ab949aecc9" category="admonition">ONTAP 9.20.1 為 AFX 提供了多項新功能。其中一些是 AFX 特有的，而許多其他功能則源自共享的產品庫。除了查看下文所述的 AFX 功能外，您還應該參考<block ref="bb496d6e4178788766e55a32eadccfc7" category="inline-link-rx"></block>。</block>
   <block id="e764116c8b6d02fe92e8e153aab7cfb1" category="paragraph">從非 SnapLock 來源一致性群組複寫至 SnapLock for SnapVault 目的地一致性群組</block>
   <block id="2db2c5f9a8e212e0f487a507cc5d27b0" category="paragraph">您可以從非 SnapLock 來源一致性群組複寫至 SnapLock for SnapVault 目的地一致性群組。SnapLock for SnapVault 可保護複寫的一致性群組免於意外或惡意刪除。</block>
   <block id="0caba8f4c2505674387cfae0d08c928e" category="paragraph">NAS 的 SnapMirror 作用中同步物件限制</block>
@@ -2422,4 +2421,5 @@
   <block id="444ba6c64d0d15801551acade229d411" category="paragraph">此外，如果與使用者帳戶關聯的角色設定了密碼到期警示，使用者在登入 System Manager 後會立即在頁面頂端收到橫幅警示，此警示會在密碼到期前 14 天開始顯示。每次使用者登入時，警示都會更新，以顯示密碼到期前的剩餘天數。您可以在新增或編輯系統管理員角色時設定到期警示。</block>
   <block id="290121bb9aa53673a1305e69e7450334" category="paragraph">支援額外的 AutoSupport 警報</block>
   <block id="18770d28af8537961088ebf517a0919b" category="paragraph">System Manager 會顯示新的 AutoSupport 警報，幫助您解決 AutoSupport 組態問題。</block>
+  <block id="ce5b4b8e40877f3059210dd9eb2c728c" category="admonition">ONTAP 9.20.1 為 AFX 提供了多項新功能。其中一些是 AFX 特有的，而許多其他功能則源自共享的產品庫。除了查看下文所述的 AFX 功能外，您還應該參考<block ref="b9759575dd760b6d9ef8b5db42227b0c" category="inline-link-rx"></block>。</block>
 </blocks>

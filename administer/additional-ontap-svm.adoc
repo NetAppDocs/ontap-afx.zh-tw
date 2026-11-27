@@ -132,7 +132,7 @@ FPolicy 是一個檔案存取通知框架，用於監控和管理儲存虛擬機
 
 深入瞭解 https://docs.netapp.com/us-en/ontap/nas-audit/supported-file-operation-filter-fpolicy-nfsv4-concept.html["ONTAP FPolicy 針對 NFSv4 監控的支援檔案操作與過濾器組合"^]。
 
-深入瞭解 https://docs.netapp.com/us-en/ontap/nas-audit/supported-file-operation-filter-fpolicy-s3-concept.html["FPolicy 可針對 S3 監控的支援檔案操作與過濾器組合"^]。
+深入瞭解 https://docs.netapp.com/us-en/ontap/nas-audit/supported-file-operation-filter-fpolicy-s3.html["FPolicy 可針對 S3 監控的支援檔案操作與過濾器組合"^]。
 
 
 

@@ -2336,7 +2336,6 @@
   <block id="ba7ad22e1a81b751fd383ff85d5afdb0" category="inline-link">ONTAP FPolicy 針對 NFSv4 監控的支援檔案操作與過濾器組合</block>
   <block id="6a8ad412c3d9ebc0ab18e421d3127d72" category="paragraph">深入瞭解<block ref="05cd43db8de5476d5e1977c9d95397ca" category="inline-link-rx"></block>。</block>
   <block id="e5b5010fb7d96e12a82e9bc806b23fce" category="inline-link">FPolicy 可針對 S3 監控的支援檔案操作與過濾器組合</block>
-  <block id="e50510d4bf96779c214f9db49c19a5c7" category="paragraph">深入瞭解<block ref="92eebf3a041620ee5865a1f5090aa0f7" category="inline-link-rx"></block>。</block>
   <block id="786347e300cbffb5148b2ca2c681797d" category="paragraph">對於 FlexGroup Volume 的支援存在一些差異。AFX 上的 FlexGroup Volume 不能作為使用回寫模式之 FlexCache Volume 的來源 Volume。</block>
   <block id="fabdf2613f35f155197eae75e7a715c5" category="paragraph">適用於 NAS 的 SnapMirror 作用中同步將 AFX 平台（4 x 4）支援的 Volume 數量增加至 600。</block>
   <block id="fa864467d02b35efb5b48d7a1226e621" category="cell">ONTAP 9.20.1</block>
@@ -2422,4 +2421,5 @@
   <block id="290121bb9aa53673a1305e69e7450334" category="paragraph">支援額外的 AutoSupport 警報</block>
   <block id="18770d28af8537961088ebf517a0919b" category="paragraph">System Manager 會顯示新的 AutoSupport 警報，幫助您解決 AutoSupport 組態問題。</block>
   <block id="ce5b4b8e40877f3059210dd9eb2c728c" category="admonition">ONTAP 9.20.1 為 AFX 提供了多項新功能。其中一些是 AFX 特有的，而許多其他功能則源自共享的產品庫。除了查看下文所述的 AFX 功能外，您還應該參考<block ref="b9759575dd760b6d9ef8b5db42227b0c" category="inline-link-rx"></block>。</block>
+  <block id="79498987844b3ce9d7ea24ee59238d91" category="paragraph">深入瞭解<block ref="69a372dbedd0136addf9b2f90e089772" category="inline-link-rx"></block>。</block>
 </blocks>

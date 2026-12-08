@@ -147,6 +147,11 @@ ARP/AI 支援與 AFX 系統建立 SnapMirror 同步關係的合格主磁碟區�
 | 更新 | 描述 
 
 
+| AFX 32 節點企業支援  a| 
+您可以部署 32 節點規模的 ONTAP AFX 叢集，並享有完整的企業功能支援，其功能與先前僅在較小規模的 AFX 部署中才具備的功能相符。這使得企業客戶，特別是那些執行 AI/ML 訓練和資料管線的客戶，能夠在不犧牲企業資料服務的前提下，建立更大、更密集的儲存設備叢集。AFX 繼承了統一 ONTAP 的所有適用功能，例如分層、資料保護、快照和彈性。NAS 和物件傳輸協定支援（包括 NFS、SMB、S3、FlexGroup 和 FlexCache）以及 HA 和恢復工作流程均已在此規模下得到驗證，以確保隨著您的 AFX 部署成長，其運作依然可靠。
+
+
+
 | link:../administer/monitor-cluster-performance.html["System Manager 支援儲存可用區容量詳細資訊。"]  a| 
 您可以在 System Manager 中檢視儲存可用度區域容量詳細資料，包括空間臨界值、 Snapshot 所耗用的空間、以及資料縮減。您也可以將空間使用量臨界值設定為您希望 ONTAP 產生警告和嚴重警示的百分比。
 

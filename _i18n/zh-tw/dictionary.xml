@@ -2422,4 +2422,5 @@
   <block id="18770d28af8537961088ebf517a0919b" category="paragraph">System Manager 會顯示新的 AutoSupport 警報，幫助您解決 AutoSupport 組態問題。</block>
   <block id="ce5b4b8e40877f3059210dd9eb2c728c" category="admonition">ONTAP 9.20.1 為 AFX 提供了多項新功能。其中一些是 AFX 特有的，而許多其他功能則源自共享的產品庫。除了查看下文所述的 AFX 功能外，您還應該參考<block ref="b9759575dd760b6d9ef8b5db42227b0c" category="inline-link-rx"></block>。</block>
   <block id="79498987844b3ce9d7ea24ee59238d91" category="paragraph">深入瞭解<block ref="69a372dbedd0136addf9b2f90e089772" category="inline-link-rx"></block>。</block>
+  <block id="e015d52f5af649e8f16b423c0bfdc794" category="paragraph">您可以部署 32 節點規模的 ONTAP AFX 叢集，並享有完整的企業功能支援，其功能與先前僅在較小規模的 AFX 部署中才具備的功能相符。這使得企業客戶，特別是那些執行 AI/ML 訓練和資料管線的客戶，能夠在不犧牲企業資料服務的前提下，建立更大、更密集的儲存設備叢集。AFX 繼承了統一 ONTAP 的所有適用功能，例如分層、資料保護、快照和彈性。NAS 和物件傳輸協定支援（包括 NFS、SMB、S3、FlexGroup 和 FlexCache）以及 HA 和恢復工作流程均已在此規模下得到驗證，以確保隨著您的 AFX 部署成長，其運作依然可靠。</block>
 </blocks>
